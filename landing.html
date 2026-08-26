@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ooh Pitara Bar &amp; Kitchen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#7e2c10",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-high": "#2d2a21",
+                      "surface-container-highest": "#38342b",
+                      "inverse-surface": "#e9e2d4",
+                      "on-background": "#e9e2d4",
+                      "tertiary": "#e4c286",
+                      "primary-fixed-dim": "#cec5bf",
+                      "on-primary-container": "#847d78",
+                      "on-tertiary-fixed": "#271900",
+                      "secondary-fixed-dim": "#ffb59f",
+                      "surface-tint": "#cec5bf",
+                      "surface-dim": "#16130b",
+                      "on-primary": "#342f2c",
+                      "on-error": "#690005",
+                      "on-tertiary-container": "#977a45",
+                      "on-tertiary-fixed-variant": "#5a4313",
+                      "surface-bright": "#3d392f",
+                      "on-secondary": "#5e1700",
+                      "on-surface": "#e9e2d4",
+                      "secondary-container": "#812e12",
+                      "surface-container": "#231f17",
+                      "error-container": "#93000a",
+                      "on-primary-fixed": "#1f1b18",
+                      "outline-variant": "#4d4540",
+                      "tertiary-container": "#1d1200",
+                      "on-secondary-fixed": "#3a0a00",
+                      "secondary-fixed": "#ffdbd0",
+                      "on-primary-fixed-variant": "#4b4642",
+                      "secondary": "#ffb59f",
+                      "on-secondary-container": "#ffa083",
+                      "surface-variant": "#38342b",
+                      "inverse-on-surface": "#343027",
+                      "outline": "#998f88",
+                      "surface-container-low": "#1e1b13",
+                      "error": "#ffb4ab",
+                      "background": "#16130b",
+                      "inverse-primary": "#645d59",
+                      "primary-fixed": "#eae1db",
+                      "primary-container": "#171310",
+                      "surface-container-lowest": "#110e07",
+                      "tertiary-fixed": "#ffdea6",
+                      "on-surface-variant": "#d0c4bd",
+                      "tertiary-fixed-dim": "#e4c286",
+                      "on-tertiary": "#412d00",
+                      "primary": "#cec5bf",
+                      "surface": "#16130b"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-margin": "40px",
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "component-padding": "16px",
+                      "section-gap": "120px"
+              },
+              "fontFamily": {
+                      "label-caps": [
+                              "Manrope"
+                      ],
+                      "display-lg": [
+                              "EB Garamond"
+                      ],
+                      "display-lg-mobile": [
+                              "EB Garamond"
+                      ],
+                      "body-md": [
+                              "Manrope"
+                      ],
+                      "headline-md": [
+                              "EB Garamond"
+                      ],
+                      "body-lg": [
+                              "Manrope"
+                      ],
+                      "display-xl": [
+                              "EB Garamond"
+                      ],
+                      "headline-sm": [
+                              "EB Garamond"
+                      ]
+              },
+              "fontSize": {
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-xl": [
+                              "72px",
+                              {
+                                      "lineHeight": "80px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-surface');
+            position: relative;
+        }
+        
+        /* Subtle noise texture for tactile feel */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .border-brass {
+            border-color: theme('colors.tertiary');
+            opacity: 0.3;
+        }
+
+        #pitara-reveal {
+            transition: all 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        .reveal-open {
+            transform: scaleY(0);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .reveal-content {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 0.6s;
+        }
+
+        .reveal-open + .reveal-content-container .reveal-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-secondary selection:text-on-secondary">
+<!-- The Pitara Reveal Interaction -->
+<div class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background cursor-pointer" id="reveal-container" onclick="openPitara()">
+<div class="absolute inset-0 bg-surface-container flex items-center justify-center origin-center" id="pitara-reveal">
+<span class="text-display-lg font-display-lg text-tertiary">OPEN THE PITARA</span>
+</div>
+<div class="reveal-content-container absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="reveal-content text-headline-sm font-headline-sm tracking-widest text-on-surface flex space-x-6">
+<span>FOOD</span>
+<span class="text-tertiary">·</span>
+<span>DRINKS</span>
+<span class="text-tertiary">·</span>
+<span>MUSIC</span>
+<span class="text-tertiary">·</span>
+<span>PEOPLE</span>
+</div>
+</div>
+</div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-transparent border-b border-outline-variant/20 px-container-margin py-6 max-w-full flex justify-between items-center transition-all duration-300" id="navbar">
+<a class="text-headline-sm font-headline-sm font-medium tracking-tight text-on-surface" href="#">OOH PITARA</a>
+<div class="hidden md:flex items-center space-x-10">
+<a class="text-on-surface/80 font-label-caps text-label-caps hover:text-primary transition-colors duration-300" href="#">MENU</a>
+<a class="text-primary relative after:content-[''] after:absolute after:-bottom-2 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:bg-secondary after:rounded-full font-label-caps text-label-caps hover:text-primary transition-colors duration-300 opacity-80" href="#">EXPERIENCE</a>
+<a class="text-on-surface/80 font-label-caps text-label-caps hover:text-primary transition-colors duration-300" href="#">EVENTS</a>
+<a class="text-on-surface/80 font-label-caps text-label-caps hover:text-primary transition-colors duration-300" href="#">ABOUT</a>
+</div>
+<button class="hidden md:block bg-secondary-container text-on-surface px-6 py-3 text-label-caps font-label-caps hover:bg-secondary hover:text-on-secondary transition-colors duration-300">
+            RESERVE A TABLE
+        </button>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center justify-center px-container-margin pt-32 pb-section-gap">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-cover bg-center opacity-40" data-alt="A cinematic, low-light interior shot of an upscale contemporary Indian restaurant and bar. Deep espresso and warm charcoal tones dominate, with focused, warm amber lighting highlighting the textured wooden tables and aged brass accents. The atmosphere is intimate and nocturnal, embodying tactile luxury." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBUhThf_IUv1BwqXz8q3ki5d0KEkHDabV2uX_Xi56AMootH9xAViexndIpvg6c7HUzJ4lcYWaX9OutNYV83ASCpbvzIG3yzSnqvZPc-knL5BuwFupWuPewQvvctBH3J-MgHfaNiJLLmEoARct-GJmestJt0MrZw46iddeZ1Hopk1Ad0Jmwh3Xx_p7Z7TlQbeUO0pIF0oLvj_I4gGBSu050U_KycfV0x2Znkt4iBmAYgAlCvVM3lHpfhhw')"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-background/80 via-background/40 to-background"></div>
+</div>
+<div class="relative z-10 w-full max-w-7xl mx-auto flex flex-col items-start justify-center">
+<span class="text-tertiary text-label-caps font-label-caps mb-8 tracking-widest border border-brass px-4 py-2">SANPADA · NAVI MUMBAI</span>
+<h1 class="text-display-xl font-display-xl md:text-[96px] md:leading-[100px] text-on-surface mb-6 max-w-4xl">
+                A little taste<br/>of Pitara.
+            </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-xl">
+                Modern Indian flavours, cocktails, music and good company in a space designed for lingering.
+            </p>
+</div>
+</header>
+<!-- Opening Statement -->
+<section class="bg-inverse-surface py-section-gap px-container-margin">
+<div class="max-w-7xl mx-auto flex items-center justify-center min-h-[40vh]">
+<h2 class="text-display-lg md:text-display-xl font-display-xl text-surface-container-lowest text-center leading-tight">
+                Good food. <span class="italic text-tertiary-fixed-variant">Good music.</span><br/>Good people.
+            </h2>
+</div>
+</section>
+<!-- Signature Experience -->
+<section class="py-section-gap px-container-margin relative border-t border-brass">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-5 md:pr-12 mb-12 md:mb-0">
+<h3 class="text-display-lg font-display-lg mb-6">Made for lingering.</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-8">
+                    Our spaces are designed to transition seamlessly from early evening dinners to late-night conversations. The lights dim, the music rises slightly, and the atmosphere shifts.
+                </p>
+<a class="inline-flex items-center text-label-caps font-label-caps text-on-surface border-b border-brass pb-1 hover:text-tertiary transition-colors" href="#">
+                    EXPLORE THE SPACE <span class="material-symbols-outlined ml-2 text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="md:col-span-7 relative h-[70vh]">
+<img class="absolute inset-0 w-full h-full object-cover grayscale-[20%] contrast-125" data-alt="A lively outdoor terrace dining scene at night under string lights. People are seated at warmly lit tables, enjoying food and conversation. The setting features lush green plants in large planters, creating a secluded, intimate oasis vibe amidst a nocturnal, upscale atmosphere with deep shadows and warm highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_Q7xUJ84nzntdXaoGOfrPBWmAT3FATwBo7xDq-G3zBGIUwCxQO-G84COCgKvnEgZns77BSJ3SoyQMeeXVX7EnMlsUT8idUYwjbFkecnaZdn33IwdLI3itkw1ww6qj8EwievdxG5U6E8XhcFHi7YRaib7LxzBmkQuWzJXDGFKh3wzOpQfXNKCkEkOshzn6iVHqPs6yWDEV02RblthE1BTh-L2but1a0XW1_ha4G7jdj9nL-UDT45w4CQ"/>
+</div>
+</div>
+</section>
+<!-- Food Gallery -->
+<section class="py-section-gap px-container-margin overflow-hidden bg-surface-container-low">
+<div class="max-w-7xl mx-auto mb-12 flex justify-between items-end border-b border-brass pb-6">
+<h3 class="text-headline-md font-headline-md">From the kitchen.</h3>
+<a class="text-label-caps font-label-caps text-tertiary hover:text-on-surface transition-colors" href="#">VIEW FULL MENU</a>
+</div>
+<!-- Horizontal Scroll Container -->
+<div class="flex overflow-x-auto space-x-gutter pb-8 snap-x snap-mandatory hide-scrollbar">
+<!-- Item 1 -->
+<div class="flex-none w-[85vw] md:w-[45vw] snap-center bg-surface-container p-4 border border-brass/50">
+<div class="aspect-[4/5] relative mb-6 overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A close-up, high-end editorial shot of Pepper Garlic Chicken served on a rustic ceramic plate. The dish is rich in color with a glossy, dark glaze, garnished with fresh curry leaves and garlic slices. The background is a dark, textured surface, lit with warm, directional light highlighting the textures of the food and the plate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4KO3oqTnEwOIbqZFV9kcvaNpM9g7nAIxpXXjOaCHdzDF_99WJ80I-YkW_ILALof9iJQ5pNbVE3Lai6yBGC3UeG0aKLkIbrqW-A07NtWugnFXRK--rBuRN0P6YjEYFRxT1X4XosLh9XYe1k2BS18amVY_F9bXCtamZsW-gkQu2009NKY1xuKkmF5NySWW1J_pKDG8Fb30IaPRTVy60jZm1q1gKjA1s_0wlHUfIGM-QZGp-15vP9xdCbQ"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-headline-sm font-headline-sm mb-2">Pepper Garlic Chicken</h4>
+<div class="flex space-x-2">
+<span class="border border-brass px-2 py-1 text-[10px] uppercase tracking-wider text-tertiary">SIGNATURE</span>
+</div>
+</div>
+<span class="text-body-lg font-body-lg">₹550</span>
+</div>
+</div>
+<!-- Placeholder Item 2 -->
+<div class="flex-none w-[85vw] md:w-[45vw] snap-center bg-surface-container p-4 border border-brass/50">
+<div class="aspect-[4/5] relative mb-6 bg-surface-variant flex items-center justify-center">
+<span class="text-on-surface-variant text-label-caps">IMAGE PLACEHOLDER</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-headline-sm font-headline-sm mb-2">Truffle Mushroom Kulcha</h4>
+</div>
+<span class="text-body-lg font-body-lg">₹420</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Drinks -->
+<section class="py-section-gap relative min-h-[80vh] flex items-center">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-cover bg-center opacity-60" data-alt="A beautifully crafted cocktail in a crystal rocks glass, glowing amber under dim bar lighting. The drink is garnished with an orange peel and a sprig of thyme. The background shows blurred liquor bottles and a dark wooden bar top, emphasizing a moody, upscale, nocturnal luxury aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB59aVtYUiifkj_aLHz-f7T317F5YFwo2_GH17bgUPay5RnKvZ3uZ9KMfopW07m0JyMHFKeNYs_P8tqHAhapi4zYEElqECL-fswzSLyuhX0XvQ_5t5s9I-WLwPC6nDUq7I-Okg0GjG1SpSkFYVXJViDqmrbZNJfbmS-XBL2hCeSd-_j_2IWCRWU-GP-rq0XjkXPRegMaFxwvhdx9CkLwKUyfulLFjuJs4SNBBS-xUpVFL2xhPZMKsbDuQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full max-w-7xl mx-auto px-container-margin">
+<div class="max-w-xl">
+<h2 class="text-display-xl font-display-xl mb-6">After hours.</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-10">
+                    Curated spirits, house infusions, and classic cocktails reimagined. 
+                </p>
+<button class="bg-transparent border border-brass text-on-surface px-8 py-4 text-label-caps font-label-caps hover:bg-tertiary hover:text-surface-container-lowest transition-colors duration-300">
+                    DRINKS MENU
+                </button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/30 px-container-margin py-section-gap">
+<div class="max-w-7xl mx-auto flex flex-col w-full">
+<a class="text-display-lg font-display-lg text-on-surface mb-12 block hover:text-tertiary transition-colors" href="#">OOH PITARA</a>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-24 border-b border-brass pb-12">
+<div class="md:col-span-2">
+<h4 class="text-headline-sm font-headline-sm mb-4">See you at Pitara.</h4>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-sm">
+                        Sanpada, Navi Mumbai.<br/>
+                        Open Tuesday to Sunday, 5 PM onwards.
+                    </p>
+</div>
+<div>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant font-label-caps text-label-caps hover:text-secondary transition-all duration-300 focus:underline focus:underline-offset-4" href="#">INSTAGRAM</a></li>
+<li><a class="text-on-surface-variant font-label-caps text-label-caps hover:text-secondary transition-all duration-300 focus:underline focus:underline-offset-4" href="#">FACEBOOK</a></li>
+</ul>
+</div>
+<div>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant font-label-caps text-label-caps hover:text-secondary transition-all duration-300 focus:underline focus:underline-offset-4" href="#">CONTACT</a></li>
+<li><a class="text-on-surface-variant font-label-caps text-label-caps hover:text-secondary transition-all duration-300 focus:underline focus:underline-offset-4" href="#">PRIVACY</a></li>
+</ul>
+</div>
+</div>
+<div class="text-label-caps font-label-caps text-on-surface-variant/50">
+                © 2024 OOH PITARA BAR &amp; KITCHEN. ALL RIGHTS RESERVED.
+            </div>
+</div>
+</footer>
+<script>
+        function openPitara() {
+            const reveal = document.getElementById('pitara-reveal');
+            const container = document.getElementById('reveal-container');
+            
+            reveal.classList.add('reveal-open');
+            
+            setTimeout(() => {
+                container.style.opacity = '0';
+                container.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    container.style.display = 'none';
+                }, 1000);
+            }, 2500);
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-surface-container', 'shadow-lg');
+                nav.classList.remove('bg-transparent');
+            } else {
+                nav.classList.remove('bg-surface-container', 'shadow-lg');
+                nav.classList.add('bg-transparent');
+            }
+        });
+    </script>
+</body></html>

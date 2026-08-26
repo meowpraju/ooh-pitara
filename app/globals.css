@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ──────────────────────────────────── */
+:root {
+  /* Dark palette */
+  --espresso:    #16130b;
+  --deep:        #0e0c07;
+  --warm-dark:   #1c1810;
+
+  /* Light palette */
+  --cream:       #f2ede4;
+  --parchment:   #e8e0d0;
+  --bone:        #ddd5c3;
+
+  /* Accents */
+  --brass:       #c9a96e;   /* slightly cooler, more refined than #e4c286 */
+  --brass-muted: rgba(201,169,110,0.55);
+  --terracotta:  #c4724a;
+
+  /* Text on dark */
+  --text-dark-primary:   #ede8dd;
+  --text-dark-secondary: rgba(237,232,221,0.45);
+  --text-dark-micro:     rgba(201,169,110,0.6);
+
+  /* Text on cream */
+  --text-cream-primary:   #1a1710;
+  --text-cream-secondary: rgba(26,23,16,0.5);
+  --text-cream-micro:     rgba(130,95,50,0.75);
+}
+
+/* ─── Base ───────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background-color: var(--espresso);
+    color: var(--text-dark-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--espresso);
+    color: var(--text-dark-primary);
+    font-family: "Manrope", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(201, 169, 110, 0.22);
+    color: #ede8dd;
+  }
+}
+
+/* ─── Typography scales ──────────────────────────────── */
+.text-micro {
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-family: "Manrope", sans-serif;
+}
+
+.text-label {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-family: "Manrope", sans-serif;
+}
+
+/* ─── Buttons — DARK SURFACE ─────────────────────────── */
+
+/* Cream solid (primary action on dark) */
+.btn-cream {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--cream);
+  color: var(--espresso);
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.btn-cream:hover { background-color: #f8f4ee; }
+
+/* Brass ghost (secondary on dark) */
+.btn-ghost-brass {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--text-dark-primary);
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 13px 31px;
+  border: 1px solid rgba(201, 169, 110, 0.4);
+  transition: border-color 0.3s ease, color 0.3s ease;
+  white-space: nowrap;
+}
+.btn-ghost-brass:hover {
+  border-color: rgba(201, 169, 110, 0.85);
+  color: var(--brass);
+}
+
+/* Underline text link (on dark) */
+.btn-link-cream {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text-dark-secondary);
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.3);
+  transition: color 0.3s ease, border-color 0.3s ease;
+  white-space: nowrap;
+}
+.btn-link-cream:hover {
+  color: var(--cream);
+  border-color: rgba(201, 169, 110, 0.7);
+}
+
+/* ─── Buttons — CREAM SURFACE ────────────────────────── */
+
+/* Espresso solid (primary on cream) */
+.btn-espresso {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--espresso);
+  color: var(--cream);
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.btn-espresso:hover { background-color: #0e0c07; }
+
+/* Dark ghost (secondary on cream) */
+.btn-ghost-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--espresso);
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 13px 31px;
+  border: 1px solid rgba(26, 23, 16, 0.3);
+  transition: border-color 0.3s ease;
+  white-space: nowrap;
+}
+.btn-ghost-dark:hover { border-color: rgba(26, 23, 16, 0.7); }
+
+/* Underline text link (on cream) */
+.btn-link-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: rgba(26, 23, 16, 0.5);
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(26, 23, 16, 0.25);
+  transition: color 0.3s ease, border-color 0.3s ease;
+  white-space: nowrap;
+}
+.btn-link-dark:hover {
+  color: var(--espresso);
+  border-color: rgba(26, 23, 16, 0.6);
+}
+
+/* ─── WhatsApp Buttons (Green Brand Identity) ────────── */
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(37, 211, 102, 0.08);
+  color: #25D366;
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 13px 28px;
+  border: 1px solid rgba(37, 211, 102, 0.4);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.btn-whatsapp:hover {
+  background-color: #25D366;
+  color: #0e0c07;
+  border-color: #25D366;
+}
+
+.btn-whatsapp-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #25D366;
+  color: #0e0c07;
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 14px 30px;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.btn-whatsapp-solid:hover {
+  background-color: #20bd5a;
+}
+
+/* ─── Shared utilities ───────────────────────────────── */
+
+.brass-rule-dark {
+  display: block;
+  width: 32px;
+  height: 1px;
+  background-color: rgba(201, 169, 110, 0.45);
+}
+
+.brass-rule-light {
+  display: block;
+  width: 32px;
+  height: 1px;
+  background-color: rgba(26, 23, 16, 0.2);
+}
+
+/* ─── Image ──────────────────────────────────────────── */
+.img-cinematic {
+  filter: contrast(1.06) saturate(0.85);
+}
+
+/* ─── Marquee ────────────────────────────────────────── */
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-scroll 32s linear infinite;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────── */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #0e0c07; }
+::-webkit-scrollbar-thumb { background: rgba(201, 169, 110, 0.2); }
+::-webkit-scrollbar-thumb:hover { background: rgba(201, 169, 110, 0.4); }
+
+/* ─── Fade-up animation ──────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
